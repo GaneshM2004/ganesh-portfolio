@@ -2,7 +2,7 @@
 
 I build Java backends and retrieval systems. This site walks through three of my projects and shows how data moves through each one.
 
-[GitHub](https://github.com/GaneshM2004) · [LinkedIn](https://www.linkedin.com/in/ganesh-mulgund-2150471b4) · [Run locally](#run-locally)
+**[Visit the live portfolio](https://ganesh-portfolio-henna.vercel.app)** · [GitHub](https://github.com/GaneshM2004) · [LinkedIn](https://www.linkedin.com/in/ganesh-mulgund-2150471b4) · [Run locally](#run-locally)
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/paper.png">
@@ -53,7 +53,7 @@ Edit [profile.ts](src/lib/profile.ts) for email and social links. The site also 
 | Local file | Effect |
 | --- | --- |
 | `public/Ganesh_Resume.pdf` | Enables the résumé download |
-| `contact-phone.txt` | Adds the phone number on its first line to the contact section |
+| `contact-phone.txt` | Adds a single phone number to the contact section |
 
 Both files stay out of Git history. Their contents are public on any site built with them. Deploy from a checkout containing those files to include them. A Git-only deployment omits them.
 
@@ -70,4 +70,4 @@ With the site running, open a second terminal and run `npm test`. The Playwright
 
 ## Deployment
 
-The two API routes need a Next.js server. Use the Vercel CLI from the project root with `vercel --prod` or run the production build with `npm start`. The [Vercel ignore file](.vercelignore) excludes local environment files, test artifacts and documentation.
+The two API routes need a Next.js server. To publish the owner’s version, run `npx vercel --prod` from the linked project root with both optional files present. To serve it locally, use `npm start`. The [Vercel ignore file](.vercelignore) excludes local environment files, test artifacts and documentation.

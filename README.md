@@ -2,7 +2,7 @@
 
 I build Java backends and retrieval systems. This site walks through three of my projects and shows how data moves through each one.
 
-**[Visit the live portfolio](https://ganesh-portfolio-henna.vercel.app)** · [GitHub](https://github.com/GaneshM2004) · [LinkedIn](https://www.linkedin.com/in/ganesh-mulgund-2150471b4) · [Run locally](#run-locally)
+**[Visit the live portfolio](https://ganesh-mulgund.vercel.app)** · [GitHub](https://github.com/GaneshM2004) · [LinkedIn](https://www.linkedin.com/in/ganesh-mulgund-2150471b4) · [Run locally](#run-locally)
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/paper.png">

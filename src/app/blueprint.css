@@ -1,0 +1,80 @@
+/* One fixed drawing behind the document keeps the grid continuous across sections. */
+#top { isolation: isolate; }
+.blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--text);
+}
+.blueprint-grid, .grid-nodes {
+  position: absolute;
+  inset: 0 0 -256px;
+  background-size: 64px 64px;
+  background-position: 32px 32px;
+}
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(currentColor 1px, transparent 1px);
+  opacity: .033;
+}
+[data-theme="paper"] .blueprint-grid { opacity: .022; }
+.grid-focus {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mask-image: radial-gradient(circle 165px at var(--pointer-x,0) var(--pointer-y,0), black 8%, transparent 100%);
+  transition: opacity .35s;
+}
+.grid-nodes {
+  background-image: radial-gradient(circle at 32.5px 32.5px, var(--ink-amber) 1.8px, transparent 2.4px);
+  background-position: 0 0;
+}
+.edge-circuit {
+  position: absolute;
+  top: 0;
+  height: calc(100% + 180px);
+  width: clamp(185px,20vw,325px);
+}
+.edge-left { left: 0; }
+.edge-right { right: 0; scale: -1 1; }
+.edge-circuit path { vector-effect: non-scaling-stroke; }
+.tracks { stroke: currentColor; opacity: .07; }
+.terminals { opacity: .17; }
+.board-signal {
+  stroke: var(--ink-amber);
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  stroke-dasharray: 46 1050;
+  opacity: 0;
+}
+
+[data-motion="on"] .board-signal { animation: transmit 12s linear infinite; }
+[data-motion="on"] .grid-focus.tracking { opacity: .48; }
+@keyframes transmit {
+  0% { stroke-dashoffset: 46; opacity: 0; }
+  3%, 20% { opacity: .38; }
+  24%, 100% { stroke-dashoffset: -1000; opacity: 0; }
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-motion="on"] :is(.blueprint-grid, .grid-nodes, .edge-circuit) {
+    animation: background-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+  .edge-circuit { --travel: -180px; }
+}
+@keyframes background-scroll { to { transform: translateY(var(--travel,-256px)); } }
+
+@media(max-width: 780px) {
+  .edge-circuit { width: min(24vw,155px); opacity: .7; }
+  .terminals { display: none; }
+  .blueprint-grid { opacity: .03; }
+  .edge-circuit path { stroke-width: .85; }
+  .edge-circuit .board-signal { stroke-width: 1.25; }
+}
+@media (hover:none) and (pointer:coarse) {
+  .grid-focus { display: none; }
+}

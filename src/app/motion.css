@@ -1,0 +1,152 @@
+.opening { display: none; }
+.instrument-frame { perspective: 1100px; min-width: 0; }
+.scroll-cue { position: absolute; left: 0; bottom: 30px; display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: .16em; }
+.scroll-cue span { position: relative; height: 30px; width: 1px; overflow: hidden; background: var(--outline); }
+.scroll-cue span::after { content: ""; position: absolute; inset: 0; background: var(--amber); }
+.scroll-cue:hover { color: var(--ink-amber); }
+@media(max-width:780px) { .scroll-cue { display: none; } }
+
+:where(html[data-motion="on"]) {
+  --start: 0s;
+  --ease: cubic-bezier(.19,1,.22,1);
+  &[data-intro] { --start: 1.2s; }
+  &[data-intro] .opening {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    background-image: linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);
+    background-position: center;
+    background-size: 64px 64px;
+    pointer-events: none;
+    animation: uncover .54s cubic-bezier(.78,0,.21,1) 1.06s forwards;
+  }
+  .opening-mark { display: grid; justify-items: center; gap: 16px; animation: rise .65s var(--ease) both; }
+  .opening-mark span { font: 550 13px var(--font-mono); text-transform: uppercase; letter-spacing: .24em; animation: draw .48s .24s both; }
+  .mark-outline { stroke-dasharray: 1; animation: outline .8s ease-out both; }
+  .eyebrow, .mobile-status { animation: rise .65s var(--ease) var(--start) backwards; }
+  .eyebrow::before { transform-origin: left; animation: extend .8s var(--ease) var(--start) backwards; }
+  .line > span { animation: headline .85s var(--ease) calc(var(--start) + .09s) backwards; }
+  .line:nth-child(2) > span { animation-delay: calc(var(--start) + .19s); }
+  .line:nth-child(3) > span { animation-delay: calc(var(--start) + .29s); }
+  .summary, .actions, .scroll-cue { animation: rise .72s var(--ease) calc(var(--start) + .42s) backwards; }
+  .actions { animation-delay: calc(var(--start) + .52s); }
+  .scroll-cue { animation-delay: calc(var(--start) + .69s); }
+  .scroll-cue span::after { animation: scan 2.1s ease-in-out infinite; }
+  .instrument-frame { animation: rise .82s var(--ease) calc(var(--start) + .16s) backwards; }
+  .diagram { overflow: hidden; }
+  .assembly { animation: assemble .84s var(--ease) calc(var(--start) + .32s) backwards; }
+  .assembly:nth-of-type(3) { animation-delay: calc(var(--start) + .48s); }
+  .assembly:nth-of-type(4) { animation-delay: calc(var(--start) + .64s); }
+  .callout { animation: draw .5s ease-out calc(var(--start) + .95s) backwards; }
+  .layer { transform-box: fill-box; transform-origin: center; transition: opacity .32s, transform .48s cubic-bezier(.2,1.5,.4,1); }
+  .layer.selected { transform: translateY(-4px) scale(1.035); }
+  .layer[data-layer="api"] { --lift: -7px; }
+  .layer[data-layer="data"] { --lift: 7px; }
+  .layer:where([data-layer="api"],[data-layer="data"]) { animation: separate 3.2s ease-in-out calc(var(--start) + 1s) infinite alternate; }
+  .reading span { animation: digit-in .7s var(--ease) backwards; }
+  .chip-scan { opacity: 1; stroke: var(--ink-amber); stroke-width: 1.7; stroke-dasharray: 8 42; animation: circuit 5s linear infinite; }
+  .node-pulse { transform-box: fill-box; transform-origin: center; animation: node-pulse 6s ease-out infinite; }
+  .detail { animation: rise .4s var(--ease); }
+  .reveal:not(.revealed):not(:focus-within) { opacity: 0; transform: translateY(46px); }
+  .revealed { animation: section-in .88s var(--ease) backwards; }
+  .revealed .rule, .revealed.timeline::before { animation: extend 1.05s var(--ease) .12s backwards; transform-origin: left; }
+  .revealed.timeline::before { animation-name: descend; transform-origin: top; }
+  .revealed .bullets li, .revealed > .repository, .matrix.revealed > div, .qualifications.revealed article, .revealed .flow button {
+    animation: rise .7s var(--ease) backwards;
+  }
+  .revealed .bullets li:nth-child(2), .revealed .flow button:nth-of-type(2), .revealed > .repository:nth-child(even), .matrix.revealed > div:nth-child(even), .qualifications.revealed article + article { animation-delay: .12s; }
+  .revealed .bullets li:nth-child(3), .revealed .flow button:nth-of-type(3) { animation-delay: .24s; }
+  .revealed .day { animation-name: populate; animation-duration: .45s; animation-timing-function: var(--ease); animation-fill-mode: backwards; }
+  .revealed .bullets li:nth-child(4) { animation-delay: .36s; }
+  .revealed .measure i { animation: benchmark-reduce 1.35s cubic-bezier(.33,0,.15,1) .45s backwards; }
+  .revealed .benchmark-row + .benchmark-row i { animation-delay: .68s; }
+  .revealed .connections .travel { opacity: 1; stroke-dasharray: 9 91; animation: circuit 2.4s ease-in-out infinite; }
+  .revealed .connections g + g .travel { animation-delay: 1.2s; }
+  .revealed .connections .traced .travel { stroke-dasharray: 100; animation: connect .65s ease-out backwards; }
+  .flow-copy p[aria-hidden=false] { animation: explain .48s var(--ease); }
+  .flow button[aria-pressed=true] span { animation: select-node .7s ease-out; }
+  .flow-steps .advancing { transform-origin: left; animation: extend 5s linear both; }
+}
+@media (any-hover:hover) {
+ :where(html[data-motion="on"]) {
+  .project, .repository, .calendar, .qualifications article, .matrix > div, .tag, .bullets li, .reading, .btn svg, .wordmark svg, .icon-btn svg, .social svg, .repo-links svg, .contact-links svg, .calendar-title svg, .repository svg, .copy svg, .project .micro svg {
+    transition: translate .38s var(--ease), rotate .42s var(--ease), scale .38s var(--ease), box-shadow .35s, background-color .32s, color .24s, border-color .25s;
+  }
+  .project:hover, .repository:hover, .calendar:hover { translate: 0 -8px; border-color: color-mix(in srgb,var(--ink-amber) 65%,var(--edge)); box-shadow: 0 16px 34px #00000018; }
+  .project:hover .micro svg, .wordmark:hover svg { rotate: -10deg; scale: 1.15; }
+  .repository:hover h3, .bullets li:hover, .calendar:hover .calendar-title a { color: var(--text); }
+  .repository:hover .repo-status svg, .repo-links a:hover svg:last-child, .calendar-title a:hover svg:last-child, .actions a:last-child:hover svg { translate: 4px -4px; color: var(--ink-amber); }
+  .btn.primary:hover svg, .resume:hover svg { translate: 0 4px; }
+  .social a:hover svg, .contact-links a:hover svg, .copy:hover svg, .metrics button:hover .reading { translate: 0 -4px; }
+  .theme:hover svg { rotate: 40deg; }
+  .tag:hover { translate: 0 -4px; color: var(--ink-amber); background: var(--tint); border-color: var(--ink-amber); }
+  .matrix > div:hover { background-color: var(--board); box-shadow: inset 3px 0 var(--amber); }
+  .bullets li:hover { translate: 8px 0; }
+  .qualifications article:hover { translate: 0 -5px; }
+  .flow-play svg { transition: scale .32s var(--ease); }
+  .flow-play:hover svg { scale: 1.25; }
+ }
+}
+@keyframes uncover { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); visibility: hidden; } }
+@keyframes outline { 0% { stroke-dashoffset: 1; fill: transparent; } 65% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--amber); } }
+@keyframes section-in { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes headline { from { transform: translateY(116%) skewY(3deg); } to { transform: none; } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes extend { from { transform: scaleX(0); } }
+@keyframes descend { from { transform: scaleY(0); } }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@keyframes assemble { from { opacity: 0; transform: translateY(-90px); } to { opacity: 1; transform: none; } }
+@keyframes separate { from { translate: 0 0; } to { translate: 0 var(--lift); } }
+@keyframes digit-in { from { opacity: 0; transform: translateY(110%) rotateX(-70deg); } }
+@keyframes circuit { to { stroke-dashoffset: -100; } }
+@keyframes node-pulse {
+  0% { opacity: .9; transform: scale(1); }
+  27%, 100% { opacity: 0; transform: scale(2.9); }
+}
+@keyframes benchmark-reduce { from { width: 100%; } }
+@keyframes connect { from { stroke-dashoffset: 100; } }
+@keyframes explain { from { opacity: 0; transform: translateY(10px); } }
+@keyframes select-node {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb,var(--ink-amber) 45%,transparent); }
+  to { box-shadow: 0 0 0 10px transparent; }
+}
+@keyframes populate { from { opacity: 0; transform: scale(.3); } }
+
+/* The switch has the same markup during SSR and hydration. */
+.motion-switch {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  color: var(--caption);
+  font: 500 11px var(--font-mono);
+}
+.motion-enabled, .motion-disabled { gap: 8px; align-items: center; }
+.motion-enabled, [data-motion="on"] .motion-disabled { display: none; }
+.motion-disabled, [data-motion="on"] .motion-enabled { display: inline-flex; }
+.motion-disabled, .motion-switch:hover { color: var(--ink-amber); }
+.equalizer { display: flex; align-items: center; gap: 3px; height: 16px; }
+.equalizer i { width: 2px; height: 14px; background: var(--ink-amber); animation: equalize .85s ease-in-out infinite alternate; }
+.equalizer i:nth-child(2) { animation-delay: -.65s; }
+.equalizer i:nth-child(3) { animation-delay: -.3s; }
+@keyframes equalize { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@media(max-width: 1140px) and (min-width:981px) {
+  .availability { font-size: 10px; margin-left: 12px; padding-left: 12px; }
+  .controls, .social { gap: 13px; }
+  .controls .social { padding-right: 14px; }
+  .wordmark { font-size: 19px; }
+}
+@media(max-width: 570px) {
+  .resume span { display: none; }
+  .resume { padding-inline: 8px; }
+  .motion-switch { font-size: 10px; }
+  .motion-enabled, .motion-disabled { gap: 5px; }
+}
+@media(max-width: 418px) {
+  .motion-switch { width: 24px; }
+  .motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .motion-disabled svg { width: 18px; height: 18px; }
+}

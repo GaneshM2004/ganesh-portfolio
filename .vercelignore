@@ -1,0 +1,13 @@
+# Deploy from the owner's checkout. Include the optional PDF and phone file.
+.git/
+.next/
+.vercel/
+node_modules/
+tmp/
+docs/
+tests/
+out/
+.env*
+*.log
+*.tsbuildinfo
+next-env.d.ts

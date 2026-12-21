@@ -89,7 +89,7 @@ header { background-color: var(--bg); border-bottom: 1px solid var(--edge); }
 .controls .social { padding-right: 23px; position: relative; }
 .controls .social::after { content: ""; width: 1px; position: absolute; right: 0; height: 22px; background: var(--outline); }
 .theme { position: relative; width: 28px; }
-.theme-hint { position: absolute; top: 100%; background: var(--panel); border: 1px solid var(--outline); font: 12px var(--font-mono); padding: 8px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.theme-hint { position: absolute; top: 100%; right: 0; background: var(--panel); border: 1px solid var(--outline); font: 12px var(--font-mono); padding: 8px; white-space: nowrap; opacity: 0; pointer-events: none; }
 .theme:hover .theme-hint, .theme:focus-visible .theme-hint { opacity: 1; transition: opacity .15s .3s; }
 .moon, [data-theme="paper"] .sun, .menu-toggle, .mobile-nav, .mobile-status { display: none; }
 [data-theme="paper"] .moon { display: block; }

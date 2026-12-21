@@ -17,7 +17,7 @@ I build Java backends and retrieval systems. This site walks through three of my
 
 ![MediCore case study showing the JPA query step and the SQL and payload measurements](docs/screenshots/medicore.png)
 
-Select a node to inspect it, or choose **Play flow** to step through the diagram. Both [Blueprint Dark](docs/screenshots/blueprint.png) and [Paper Schematic](docs/screenshots/paper.png) support static and animated views. The site follows the browser’s reduced-motion setting until you choose a preference in the header.
+Select a node to inspect it, or choose **Play flow** to step through the diagram. Both [Blueprint Dark](docs/screenshots/blueprint.png) and [Paper Schematic](docs/screenshots/paper.png) start with motion on, even when the browser requests reduced motion. The header switch saves your choice for future visits in the same browser.
 
 ## Architecture
 
@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). For an animated preview on a local development server, set `PORTFOLIO_PREVIEW_MOTION=on` in `.env.development.local`. The header switch still takes precedence.
+Open [localhost:3000](http://localhost:3000).
 
 ### Optional content
 

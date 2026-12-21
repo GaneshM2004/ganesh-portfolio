@@ -66,17 +66,15 @@ try {
     await page.waitForFunction(() => window.animationStarts.includes("headline"));
     await page.waitForFunction(() => getComputedStyle(document.querySelector(".opening")).visibility === "hidden");
   };
-  // Test both the reduced-motion default on public builds and the local animated preview.
+  // The site starts animated even if the browser requests reduced motion.
   await page.emulateMedia({reducedMotion: "reduce"});
   await page.goto(url);
   await button("Retry").waitFor();
   const motionSwitch = page.locator(".motion-switch");
   const root = page.locator("html");
-  if (process.env.TEST_PRODUCTION) assert.equal(await root.getAttribute("data-motion"), "off");
-  if (await root.getAttribute("data-motion") === "on") {
-    await expectIntro();
-    await motionSwitch.click();
-  }
+  assert.equal(await root.getAttribute("data-motion"), "on");
+  await expectIntro();
+  await motionSwitch.click();
   await page.reload();
   await button("Retry").waitFor();
   assert.equal(await root.getAttribute("data-motion"), "off");
@@ -291,7 +289,8 @@ try {
   await page.locator(".archive-list[aria-busy=false]").waitFor({state:"attached"});
   assert.equal(await root.getAttribute("data-motion"), "on");
   assert.deepEqual(errors, []);
-  console.log("Responsive layout, reduced motion and mobile navigation passed");
+  await expectIntro();
+  console.log("Responsive layout, motion defaults and mobile navigation passed");
 } finally {
   await browser.close();
 }

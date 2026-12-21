@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 };
 
 // Resolve preferences before the first paint. React always renders identical control markup.
-const previewMotion = process.env.NODE_ENV === "development" && process.env.PORTFOLIO_PREVIEW_MOTION === "on";
 const preferences = `(() => {
   const root = document.documentElement;
   let choice;
@@ -21,15 +20,7 @@ const preferences = `(() => {
     if (localStorage.getItem("theme") === "paper") root.dataset.theme = "paper";
     choice = localStorage.getItem("portfolio-motion");
   } catch {}
-  const preview = ${previewMotion} && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  if (choice === "on" || choice === "off") {
-    root.dataset.motion = choice;
-  } else if (preview) {
-    root.dataset.motion = "on";
-  } else {
-    root.dataset.followSystem = "";
-    root.dataset.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
-  }
+  root.dataset.motion = choice === "off" ? "off" : "on";
   const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
   if (root.dataset.motion === "on" && (!location.hash || location.hash === "#top" || reload)) {
     root.dataset.intro = "play";

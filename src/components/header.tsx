@@ -26,7 +26,6 @@ function switchTheme() {
 function toggleMotion() {
   const root = document.documentElement;
   const next = root.dataset.motion === "on" ? "off" : "on";
-  delete root.dataset.followSystem;
   if (next === "on") root.dataset.intro = "play";
   else delete root.dataset.intro;
   root.dataset.motion = next;

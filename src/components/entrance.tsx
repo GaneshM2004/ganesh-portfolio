@@ -8,13 +8,6 @@ export function Entrance() {
     function skip() {
       delete html.dataset.intro;
     }
-    const system = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function followSystem() {
-      if (!html.hasAttribute("data-follow-system")) return;
-      skip();
-      html.dataset.motion = system.matches ? "off" : "on";
-    }
-    system.addEventListener("change", followSystem);
     window.addEventListener("keydown", skip);
     window.addEventListener("pointerdown", skip);
     window.addEventListener("wheel", skip, {passive:true});
@@ -43,7 +36,6 @@ export function Entrance() {
       window.removeEventListener("pointerdown", skip);
       window.removeEventListener("wheel", skip);
       window.removeEventListener("touchmove", skip);
-      system.removeEventListener("change", followSystem);
     };
   }, []);
 
